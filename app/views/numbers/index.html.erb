@@ -1,0 +1,19 @@
+<% content_for :title, "Double a Number" %>
+
+<main style="font-family: system-ui, sans-serif; max-width: 480px; margin: 4rem auto; padding: 0 1rem;">
+  <h1>Double a Number</h1>
+  <p>Enter a number and call the Lambda API to double it.</p>
+
+  <%= form_with url: double_path, method: :get, local: true do |f| %>
+    <%= f.number_field :number, value: @number, required: true, autofocus: true,
+          style: "padding: 0.5rem; font-size: 1rem; width: 200px;" %>
+    <%= f.submit "Double it", style: "padding: 0.5rem 1rem; font-size: 1rem;" %>
+  <% end %>
+
+  <% if @result %>
+    <section style="margin-top: 2rem; padding: 1rem; background: #f4f4f4; border-radius: 6px;">
+      <strong>Result:</strong>
+      <pre style="margin: 0.5rem 0 0;"><%= JSON.pretty_generate(@result) %></pre>
+    </section>
+  <% end %>
+</main>
